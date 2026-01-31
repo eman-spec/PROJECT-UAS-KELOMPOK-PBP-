@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamLine | Koleksi Film & TV</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #141414;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.9) !important;
+            border-bottom: 1px solid #a8a3a3;
+        }
+        .navbar-brand {
+            color: #e50914 !important;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            color: #ddd !important;
+            transition: 0.3s;
+        }
+        .nav-link:hover {
+            color: #e50914 !important;
+        }
+        .hero-section {
+            padding: 60px 0 30px;
+            text-align: center;
+            background: linear-gradient(to bottom, #1f1f1f, #141414);
+        }
+        .movie-card {
+            background: #2f2f2f;
+            border: none;
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            overflow: hidden;
+        }
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(229, 9, 20, 0.3);
+            cursor: pointer;
+        }
+        .card-img-top {
+            border-bottom: 3px solid #e50914;
+        }
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .rating-badge {
+            background-color: rgba(0,0,0,0.7);
+            color: #ffc107;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        .btn-search {
+            background-color: #e50914;
+            border: none;
+            color: white;
+        }
+        .btn-search:hover {
+            background-color: #b20710;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">STREAMLINE</a>
+            <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/movie/popular">Populer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/movie/top_rated">Rating Tertinggi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/movie/upcoming">Akan Datang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/tv/popular">Serial TV</a></li>
+                </ul>
+                <form class="d-flex" action="/search" method="GET">
+                    <input class="form-control me-2 shadow-none" type="search" name="q" placeholder="Cari film..." aria-label="Search">
+                    <button class="btn btn-search" type="submit">Cari</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Jelajahi Dunia Sinema</h1>
+            <p class="lead text-secondary">Temukan ribuan film dan acara TV terbaik dari seluruh dunia.</p>
+        </div>
+    </header>
+
+    <div class="container mb-5">
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4">
+            <% if (movies && movies.length > 0) { %>
+                <% movies.forEach(movie => { %>
+                    <div class="col">
+                        <a href="https://www.themoviedb.org/movie/<%= movie.id %>" target="_blank" class="text-decoration-none text-white">
+                            <div class="card movie-card h-100">
+                                <img src="<%= movie.poster_path ? 'https://image.tmdb.org/t/p/w500' + movie.poster_path : 'https://via.placeholder.com/500x750?text=No+Image' %>" 
+                                     class="card-img-top" alt="<%= movie.title %>">
+                                <div class="card-body p-2">
+                                   <div class="card-body p-2">
+    <h5 class="card-title text-center"><%= movie.title || movie.name %></h5>
+    
+    <p class="text-center mb-1" style="font-size: 0.75rem; color: #aaa; font-weight: 500;">
+        <%= movie.genreNames ? movie.genreNames.join(' • ') : '' %>
+    </p>
+
+    <div class="d-flex justify-content-between align-items-center mt-2">
+        <span class="rating-badge">⭐ <%= movie.vote_average.toFixed(1) %></span>
+        <small class="text-secondary"><%= (movie.release_date || movie.first_air_date || '').split('-')[0] %></small>
+    </div>
+</div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-12 text-center py-5">
+                    <h3 class="text-secondary">Maaf, data tidak ditemukan.</h3>
+                    <a href="/" class="btn btn-outline-danger mt-3">Kembali ke Beranda</a>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 border-top border-secondary mt-5">
+        <p class="text-secondary small">© 2026 Project UAS Movie App | Powered by TMDb API</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
